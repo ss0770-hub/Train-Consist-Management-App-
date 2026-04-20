@@ -1,10 +1,12 @@
+import java.util.Arrays;
+
 public class TrainConsistManagementApp {
 
     public static void main(String[] args) {
 
         System.out.println("=== Train Consist Management App ===");
 
-        // Array of bogie IDs (unsorted data)
+        // Sorted bogie IDs (precondition for binary search)
         String[] bogieIds = {
                 "BG101",
                 "BG205",
@@ -13,20 +15,30 @@ public class TrainConsistManagementApp {
                 "BG550"
         };
 
-        // Search key (can be changed for testing)
         String searchKey = "BG309";
-
-        boolean found = false;
 
         System.out.println("\nSearching for Bogie ID: " + searchKey);
 
-        // Linear Search
-        for (int i = 0; i < bogieIds.length; i++) {
+        int low = 0;
+        int high = bogieIds.length - 1;
+        boolean found = false;
 
-            if (bogieIds[i].equals(searchKey)) {
+        while (low <= high) {
+
+            int mid = (low + high) / 2;
+
+            int comparison = bogieIds[mid].compareTo(searchKey);
+
+            if (comparison == 0) {
                 found = true;
-                System.out.println("Bogie Found ✔ at index " + i);
-                break; // early termination
+                System.out.println("Bogie Found ✔ at index " + mid);
+                break;
+            }
+            else if (comparison < 0) {
+                low = mid + 1; // search right half
+            }
+            else {
+                high = mid - 1; // search left half
             }
         }
 
