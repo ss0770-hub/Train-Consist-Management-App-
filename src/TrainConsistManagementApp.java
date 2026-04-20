@@ -1,65 +1,39 @@
-class CargoSafetyException extends RuntimeException {
-    public CargoSafetyException(String message) {
-        super(message);
-    }
-}
-
-class GoodsBogie {
-    String shape;
-    String cargo;
-
-    public GoodsBogie(String shape) {
-        this.shape = shape;
-    }
-
-    public void assignCargo(String cargo) {
-
-        try {
-            System.out.println("\nAssigning cargo: " + cargo + " to " + shape + " bogie");
-
-            // Safety rule: Rectangular cannot carry Petroleum
-            if (shape.equals("Rectangular") && cargo.equals("Petroleum")) {
-                throw new CargoSafetyException(
-                        "Unsafe Assignment: Petroleum cannot be assigned to Rectangular bogie"
-                );
-            }
-
-            this.cargo = cargo;
-            System.out.println("Cargo assigned successfully ✔");
-
-        } catch (CargoSafetyException e) {
-            System.out.println("Exception Caught: " + e.getMessage());
-
-        } finally {
-            System.out.println("Assignment process completed for " + shape + " bogie (logging/cleanup done)");
-        }
-    }
-
-    @Override
-    public String toString() {
-        return shape + " -> " + (cargo != null ? cargo : "No Cargo");
-    }
-}
-
 public class TrainConsistManagementApp {
 
     public static void main(String[] args) {
 
         System.out.println("=== Train Consist Management App ===");
 
-        GoodsBogie b1 = new GoodsBogie("Cylindrical");
-        GoodsBogie b2 = new GoodsBogie("Rectangular");
+        // Passenger bogie capacities (unsorted input)
+        int[] capacities = {72, 56, 24, 70, 60};
 
-        // Safe assignment
-        b1.assignCargo("Petroleum");
+        System.out.println("\nBefore Sorting:");
+        printArray(capacities);
 
-        // Unsafe assignment (will trigger exception)
-        b2.assignCargo("Petroleum");
+        // Bubble Sort Algorithm
+        for (int i = 0; i < capacities.length - 1; i++) {
 
-        System.out.println("\nFinal Bogie States:");
-        System.out.println(b1);
-        System.out.println(b2);
+            for (int j = 0; j < capacities.length - i - 1; j++) {
 
-        System.out.println("\nProgram continues safely ✔");
+                if (capacities[j] > capacities[j + 1]) {
+
+                    // swap
+                    int temp = capacities[j];
+                    capacities[j] = capacities[j + 1];
+                    capacities[j + 1] = temp;
+                }
+            }
+        }
+
+        System.out.println("\nAfter Sorting (Ascending Order):");
+        printArray(capacities);
+    }
+
+    // Utility method to print array
+    public static void printArray(int[] arr) {
+        for (int val : arr) {
+            System.out.print(val + " ");
+        }
+        System.out.println();
     }
 }
