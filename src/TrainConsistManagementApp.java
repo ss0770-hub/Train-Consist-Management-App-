@@ -1,4 +1,5 @@
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TrainConsistManagementApp {
 
@@ -6,44 +7,41 @@ public class TrainConsistManagementApp {
 
         System.out.println("=== Train Consist Management App ===");
 
-        // Sorted bogie IDs (precondition for binary search)
-        String[] bogieIds = {
-                "BG101",
-                "BG205",
-                "BG309",
-                "BG412",
-                "BG550"
-        };
+        List<String> bogieIds = new ArrayList<>();
 
-        String searchKey = "BG309";
+        // Uncomment to test with data
+        // bogieIds.add("BG101");
+        // bogieIds.add("BG205");
 
-        System.out.println("\nSearching for Bogie ID: " + searchKey);
+        String searchKey = "BG101";
 
-        int low = 0;
-        int high = bogieIds.length - 1;
-        boolean found = false;
+        try {
 
-        while (low <= high) {
+            System.out.println("\nInitiating search for: " + searchKey);
 
-            int mid = (low + high) / 2;
-
-            int comparison = bogieIds[mid].compareTo(searchKey);
-
-            if (comparison == 0) {
-                found = true;
-                System.out.println("Bogie Found ✔ at index " + mid);
-                break;
+            // State validation (fail-fast check)
+            if (bogieIds.isEmpty()) {
+                throw new IllegalStateException("Search Failed: No bogies available in the train consist");
             }
-            else if (comparison < 0) {
-                low = mid + 1; // search right half
-            }
-            else {
-                high = mid - 1; // search left half
-            }
-        }
 
-        if (!found) {
-            System.out.println("Bogie Not Found ✘");
+            boolean found = false;
+
+            for (String id : bogieIds) {
+                if (id.equals(searchKey)) {
+                    found = true;
+                    System.out.println("Bogie Found ✔");
+                    break;
+                }
+            }
+
+            if (!found) {
+                System.out.println("Bogie Not Found ✘");
+            }
+
+        } catch (IllegalStateException e) {
+
+            System.out.println("Exception Occurred: " + e.getMessage());
+
         }
 
         System.out.println("\nProgram continues safely ✔");
