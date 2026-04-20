@@ -1,27 +1,39 @@
-import java.util.Arrays;
-
 public class TrainConsistManagementApp {
 
     public static void main(String[] args) {
 
         System.out.println("=== Train Consist Management App ===");
 
-        // Bogie type names (unsorted input)
-        String[] bogieNames = {
-                "Sleeper",
-                "AC Chair",
-                "First Class",
-                "General",
-                "Luxury"
+        // Array of bogie IDs (unsorted data)
+        String[] bogieIds = {
+                "BG101",
+                "BG205",
+                "BG309",
+                "BG412",
+                "BG550"
         };
 
-        System.out.println("\nBefore Sorting:");
-        System.out.println(Arrays.toString(bogieNames));
+        // Search key (can be changed for testing)
+        String searchKey = "BG309";
 
-        // Built-in sorting (optimized)
-        Arrays.sort(bogieNames);
+        boolean found = false;
 
-        System.out.println("\nAfter Sorting (Alphabetical Order):");
-        System.out.println(Arrays.toString(bogieNames));
+        System.out.println("\nSearching for Bogie ID: " + searchKey);
+
+        // Linear Search
+        for (int i = 0; i < bogieIds.length; i++) {
+
+            if (bogieIds[i].equals(searchKey)) {
+                found = true;
+                System.out.println("Bogie Found ✔ at index " + i);
+                break; // early termination
+            }
+        }
+
+        if (!found) {
+            System.out.println("Bogie Not Found ✘");
+        }
+
+        System.out.println("\nProgram continues safely ✔");
     }
 }
